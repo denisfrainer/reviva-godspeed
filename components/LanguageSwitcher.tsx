@@ -73,7 +73,7 @@ export function LanguageSwitcher() {
         aria-label="Selecionar idioma"
       >
         <Globe className="w-4 h-4 text-gray-400" />
-        <span className="text-sm font-medium text-gray-300">
+        <span className="text-[18px] font-medium text-gray-300">
           {localeLabels[currentLocale]}
         </span>
         <svg
@@ -112,7 +112,7 @@ export function LanguageSwitcher() {
               <Link
                 key={locale}
                 href={`/${locale}${pathnameWithoutLocale}`}
-                className="block px-4 py-2 text-sm text-gray-300 hover:bg-white/10 transition-colors text-center"
+                className="block px-4 py-2 text-[18px] text-gray-300 hover:bg-white/10 transition-colors text-center"
                 onClick={() => setIsOpen(false)}
               >
                 {localeLabels[locale]}
