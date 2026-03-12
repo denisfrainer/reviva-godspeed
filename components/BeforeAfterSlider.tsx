@@ -8,6 +8,7 @@ interface BeforeAfterSliderProps {
     afterImage: string;
     beforeAlt?: string;
     afterAlt?: string;
+    priority?: boolean;
 }
 
 /**
@@ -34,6 +35,7 @@ export function BeforeAfterSlider({
     afterImage,
     beforeAlt = "Foto antes da restauração",
     afterAlt = "Foto depois da restauração",
+    priority = false,
 }: BeforeAfterSliderProps) {
     const positionRef = useRef(50);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -139,9 +141,9 @@ export function BeforeAfterSlider({
                 alt={afterAlt}
                 width={1200}
                 height={1600}
-                priority={true}
-                fetchPriority="high"
-                loading="eager"
+                priority={priority}
+                fetchPriority={priority ? "high" : "auto"}
+                loading={priority ? "eager" : "lazy"}
                 decoding="sync"
                 className="w-full h-auto object-contain"
             />
@@ -160,9 +162,9 @@ export function BeforeAfterSlider({
                     alt={beforeAlt}
                     width={1200}
                     height={1600}
-                    priority={true}
-                    fetchPriority="high"
-                    loading="eager"
+                    priority={priority}
+                    fetchPriority={priority ? "high" : "auto"}
+                    loading={priority ? "eager" : "lazy"}
                     decoding="sync"
                     className="w-full h-auto object-contain"
                 />
